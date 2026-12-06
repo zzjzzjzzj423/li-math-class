@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f8fd">
+  <title>分数乘除法｜李老师的数学课堂</title>
+  <style>
+    :root{--ink:#203047;--muted:#60718a;--blue:#3869dc;--blue-soft:#e8efff;--orange:#f4a34d;--orange-soft:#fff1df;--purple:#8054cc;--purple-soft:#f1eafd;--green:#217b5a;--paper:#fff;--line:#dfe7f1;--bg:#f6f8fd}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    html{scroll-behavior:smooth}
+    body{margin:0;overflow-x:clip;background:radial-gradient(circle at 88% 1%,#e9e2ff 0,transparent 24%),radial-gradient(circle at 0 30%,#e7f1ff 0,transparent 25%),var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.65}
+    button,select{font:inherit}
+    button{cursor:pointer}
+    .wrap{max-width:1160px;margin:auto;padding:24px 22px 70px}
+    .top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:24px}
+    .brand{font-size:14px;font-weight:900;color:var(--blue);letter-spacing:.08em}
+    .tag{font-size:13px;font-weight:800;background:#fff;border:1px solid var(--line);border-radius:30px;padding:5px 12px;color:#5a6c87}
+    .hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(250px,.7fr);align-items:center;gap:28px;padding:30px 0 35px}
+    .eyebrow{font-size:13px;letter-spacing:.12em;color:var(--purple);font-weight:900}
+    h1{font-size:clamp(36px,5vw,59px);line-height:1.16;letter-spacing:-.04em;margin:11px 0 15px}
+    .hero p{color:var(--muted);font-size:17px;margin:0 0 22px;max-width:660px}
+    .hero-links{display:flex;gap:10px;flex-wrap:wrap}
+    .hero-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;text-decoration:none;background:var(--blue);color:white;padding:10px 17px;border-radius:12px;font-weight:800}
+    .hero-links a+ a{background:#fff;color:var(--blue);border:1px solid #c9d8fa}
+    .hero-art{height:215px;position:relative;display:grid;place-items:center}
+    .hero-art .tile{position:absolute;width:124px;height:124px;border-radius:25px;box-shadow:0 15px 33px #243c6e1c;display:grid;place-items:center;font-size:45px;font-weight:900;border:1px solid #ffffffb8}
+    .hero-art .one{background:#dfeaff;color:var(--blue);transform:translate(-49px,-18px) rotate(-12deg)}
+    .hero-art .two{background:#ffe9d0;color:#c87517;transform:translate(59px,25px) rotate(11deg)}
+    .hero-art .spark{position:absolute;right:22px;top:8px;color:var(--purple);font-size:34px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:24px;box-shadow:0 12px 34px #1f36570b}
+    .intro{padding:25px 28px;margin-bottom:24px}
+    .section-kicker{font-size:12px;letter-spacing:.1em;font-weight:900;color:var(--blue);margin-bottom:5px}
+    h2{font-size:clamp(24px,3vw,31px);line-height:1.3;letter-spacing:-.02em;margin:0 0 9px}
+    .lead{color:var(--muted);margin:0;font-size:15px}
+    .intro-content{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;align-items:center;margin-top:17px}
+    .fraction-demo{display:grid;grid-template-columns:repeat(4,1fr);max-width:360px;gap:5px;margin:0 auto;width:100%}
+    .fraction-demo span{height:70px;border:2px solid #b9ccef;background:#f4f7ff;border-radius:7px}
+    .fraction-demo span.active{background:var(--blue);border-color:var(--blue)}
+    .intro-note{background:#f5f8ff;border:1px solid #e1e9fa;border-radius:17px;padding:16px 18px}
+    .intro-note strong{display:block;font-size:18px;margin-bottom:5px}
+    .intro-note p{margin:0;color:#51637d}
+    .fraction{display:inline-grid;grid-template-rows:1fr 1fr;vertical-align:middle;text-align:center;line-height:1.12;min-width:1.1em;font-size:.94em;font-weight:900;margin:0 .08em}
+    .fraction span:first-child{border-bottom:2px solid currentColor;padding:0 .12em .09em}
+    .fraction span:last-child{padding:.09em .12em 0}
+    .lesson{margin-top:23px;padding:25px 28px 28px;scroll-margin-top:18px}
+    .lesson-head{display:flex;align-items:flex-start;gap:14px}
+    .number{flex:none;width:43px;height:43px;border-radius:14px;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-size:20px;font-weight:900}
+    .divide .number{background:var(--orange-soft);color:#c87517}
+    .lesson-grid{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(285px,.82fr);gap:22px;margin-top:21px}
+    .visual{background:#fafcff;border:1px solid #e2eaf6;border-radius:20px;padding:19px;min-width:0}
+    .visual-title{font-weight:900;margin:0 0 5px;font-size:16px}
+    .visual-sub{color:var(--muted);font-size:13px;margin:0 0 17px}
+    .legend{display:flex;gap:12px;flex-wrap:wrap;font-size:13px;color:#536783;margin:13px 0 0}
+    .legend span{display:inline-flex;align-items:center;gap:6px}
+    .swatch{display:inline-block;width:14px;height:14px;border-radius:4px}
+    .swatch.blue{background:#84a7f6}.swatch.orange{background:#ffc47c}.swatch.purple{background:#8054cc}
+    .area-grid{display:grid;gap:3px;max-width:455px;width:100%;aspect-ratio:1.8;margin:3px auto 0;background:#e8edf6;padding:3px;border-radius:10px}
+    .area-cell{border-radius:4px;background:#fff;transition:background .22s}
+    .area-cell.first{background:#89a9f0}.area-cell.second{background:#ffd09a}.area-cell.both{background:#8963d5}
+    .area-cell.hidden-stage{background:#fff}
+    .step-buttons{display:flex;gap:7px;flex-wrap:wrap;margin-top:16px}
+    .step-buttons button{min-height:44px;border:1px solid #d5e1f2;background:white;color:#506480;padding:7px 11px;border-radius:10px;font-size:15px;font-weight:800}
+    .step-buttons button.active{background:var(--purple);color:white;border-color:var(--purple)}
+    .controls{background:#fff;border:1px solid var(--line);border-radius:20px;padding:19px}
+    .controls label{display:block;font-size:14px;font-weight:900;margin:0 0 7px}
+    .controls select{width:100%;min-height:48px;background:#fff;border:1px solid #cbd8e9;color:var(--ink);border-radius:11px;padding:9px 11px;font-size:16px;font-weight:800;margin-bottom:14px}
+    .controls select:focus-visible,.step-buttons button:focus-visible,.quiz button:focus-visible,.hero-links a:focus-visible{outline:3px solid #94b6ff;outline-offset:2px}
+    .equation{background:var(--purple-soft);border-radius:15px;padding:13px 15px;color:#61409f;font-weight:900;font-size:20px;min-height:62px;display:flex;align-items:center;flex-wrap:wrap;gap:6px}
+    .explain{margin:13px 0 0;color:#4e5f78;font-size:14px}
+    .explain b{color:var(--ink)}
+    .tip{margin-top:15px;border-left:4px solid var(--orange);background:#fff8ed;border-radius:0 11px 11px 0;padding:11px 14px;color:#695330;font-size:14px}
+    .tip strong{color:#8b541c}
+    .ruler-label{display:flex;justify-content:space-between;color:#8090a5;font-size:12px;margin:0 0 5px}
+    .strip-wrap{margin-bottom:18px}
+    .strip-head{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:14px;font-weight:900;margin-bottom:6px}
+    .strip-head small{font-size:12px;color:var(--muted);font-weight:600}
+    .strip{height:49px;position:relative;border:2px solid #b7c7dd;border-radius:10px;overflow:hidden;background:repeating-linear-gradient(90deg,#f7f9fe 0,#f7f9fe calc(25% - 1px),#e0e8f2 calc(25% - 1px),#e0e8f2 25%)}
+    .strip-fill{height:100%;position:absolute;left:0;top:0;transition:width .25s}
+    .strip-fill.orange{background:#f8b263}.strip-fill.blue{background:#85aaf9}
+    .strip-group{position:absolute;top:0;bottom:0;border-right:3px solid #9141b8;pointer-events:none}
+    .strip-group.partial{background:#ffd8aa66;border-right:3px dashed #9141b8}
+    .strip-ticks{position:absolute;inset:0;display:flex;pointer-events:none}
+    .strip-ticks span{border-right:1px solid #ffffff91;flex:1}
+    .division-caption{background:#fff8ed;color:#765126;border-radius:12px;padding:11px 13px;font-size:14px;margin-top:2px}
+    .rule{margin-top:21px;padding:18px 20px;background:#edf7f1;border:1px solid #d7eade;border-radius:17px}
+    .rule strong{color:var(--green);font-size:16px}
+    .rule p{margin:6px 0 0;color:#436452;font-size:14px}
+    .practice{margin-top:24px;padding:25px 28px;scroll-margin-top:18px}
+    .quiz-list{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:20px}
+    .quiz{background:#f8faff;border:1px solid #e1e9f5;border-radius:17px;padding:17px}
+    .quiz strong{display:block;min-height:51px}
+    .quiz-options{display:grid;gap:7px;margin-top:12px}
+    .quiz button{min-height:48px;border:1px solid #d5e0ee;border-radius:10px;background:#fff;color:var(--ink);padding:8px 12px;text-align:left;font-size:16px;font-weight:750}
+    .quiz button:hover{border-color:var(--blue);background:#eff4ff}
+    .quiz button.correct{background:#e8f7ee;border-color:#7ac99d;color:#176644}
+    .quiz button.wrong{background:#fff0e9;border-color:#f0a686;color:#9a4d26}
+    .feedback{min-height:42px;margin:10px 0 0;font-size:13px;font-weight:800;color:#526580}
+    .footer{text-align:center;font-size:13px;color:#7c8aa1;margin-top:25px}
+    @media(max-width:800px){.hero{grid-template-columns:1fr}.hero-art{display:none}.lesson-grid,.intro-content{grid-template-columns:1fr}.quiz-list{grid-template-columns:1fr}.quiz strong{min-height:0}}
+    @media(max-width:520px){.wrap{padding:18px 13px calc(45px + env(safe-area-inset-bottom))}.lesson,.practice,.intro{padding:19px 17px}.area-grid{aspect-ratio:1.35}.strip-head{display:block}h1{font-size:34px}.hero p{font-size:16px}.hero-links{display:grid;grid-template-columns:1fr}.top{flex-wrap:wrap}}
+    .classroom-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:rgba(246,248,253,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e3e8f2}
+    .classroom-home{font-weight:900;color:#3869dc;text-decoration:none;letter-spacing:.02em;min-height:36px;display:inline-flex;align-items:center}
+    .classroom-links{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    .classroom-links a{flex:none;display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:#4d6274;font-size:13px;font-weight:800;padding:6px 11px;border-radius:999px}
+    .classroom-links a[aria-current=page]{background:#3869dc;color:#fff}
+    .classroom-links a:hover,.classroom-links a:focus-visible{background:#e8efff}
+    @media(max-width:640px){.classroom-bar{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+  <nav class="classroom-bar" aria-label="课堂导航">
+    <a class="classroom-home" href="index.html">李老师的数学课堂</a>
+    <div class="classroom-links">
+      <a href="认识角ai.html">认识角</a>
+      <a href="四年级数学_圆柱圆锥展开图.html">圆柱与圆锥</a>
+      <a href="小学数学_分数乘除法互动教程.html" aria-current="page">分数乘除法</a>
+    </div>
+  </nav>
+<main class="wrap">
+  <div class="top"><span class="brand">数学 · 看得见的小课堂</span><span class="tag">小学高年级 · 分数乘除法</span></div>
+  <header class="hero">
+    <div>
+      <div class="eyebrow">从图形出发，理解算式</div>
+      <h1>分数乘除法，<br>到底在算什么？</h1>
+      <p>先画出“一整个”，再看取了多少、能分成几组。动手换一换分数，让每一步都有图可看。</p>
+      <nav class="hero-links" aria-label="课程导航"><a href="#multiply">探索分数乘法</a><a href="#divide">探索分数除法</a><a href="#practice">随堂练习</a></nav>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="tile one">⅔</div><div class="tile two">¾</div><span class="spark">✦</span></div>
+  </header>
+
+  <section class="card intro" aria-labelledby="meaning-title">
+    <div class="section-kicker">开始前 · 先认识“一整个”</div>
+    <h2 id="meaning-title">分数表示整体中的一部分</h2>
+    <p class="lead">分母告诉我们平均分成几份，分子告诉我们取其中几份。</p>
+    <div class="intro-content">
+      <div class="fraction-demo" role="img" aria-label="一个整体平均分成四份，涂色三份，表示四分之三"><span class="active"></span><span class="active"></span><span class="active"></span><span></span></div>
+      <div class="intro-note"><strong><span class="fraction"><span>3</span><span>4</span></span> 是什么意思？</strong><p>同样大的 4 小份里，取了 3 份。下面所有图中的整条纸条或整个长方形，都代表 <b>1 个整体</b>。</p></div>
+    </div>
+  </section>
+
+  <section class="card lesson multiply" id="multiply" aria-labelledby="multiply-title">
+    <div class="lesson-head"><div class="number">×</div><div><div class="section-kicker">第一课 · 乘法</div><h2 id="multiply-title">“几分之几的几分之几”</h2><p class="lead">把一个长方形当作 1：先选一部分，再从中取一部分，重叠的格子就是结果。</p></div></div>
+    <div class="lesson-grid">
+      <div class="visual">
+        <p class="visual-title">把整个长方形平均切开</p>
+        <p class="visual-sub" id="multiply-visual-description">蓝色表示先取的部分，橙色表示再次取的部分，紫色是重叠部分。</p>
+        <div class="area-grid" id="area-grid" role="img" aria-live="polite"></div>
+        <div class="legend" aria-hidden="true"><span><i class="swatch blue"></i>先取</span><span><i class="swatch orange"></i>再次取</span><span><i class="swatch purple"></i>重叠＝结果</span></div>
+        <div class="step-buttons" role="group" aria-label="查看乘法图形步骤">
+          <button type="button" data-stage="1">① 先取蓝色</button>
+          <button type="button" data-stage="2">② 再取橙色</button>
+          <button type="button" data-stage="3" class="active">③ 找重叠</button>
+        </div>
+      </div>
+      <div class="controls">
+        <label for="multiply-a">先取整个图形的</label><select id="multiply-a"></select>
+        <label for="multiply-b">再取这部分的</label><select id="multiply-b"></select>
+        <div class="equation" id="multiply-equation" aria-live="polite"></div>
+        <p class="explain" id="multiply-explain"></p>
+        <div class="tip"><strong>为什么分子乘分子、分母乘分母？</strong><br>横着分、竖着分后，整个图形共有“列数 × 行数”个小格；重叠格数是“选中列数 × 选中行数”。</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card lesson divide" id="divide" aria-labelledby="divide-title">
+    <div class="lesson-head"><div class="number">÷</div><div><div class="section-kicker">第二课 · 除法</div><h2 id="divide-title">“里面有几个这样的分数？”</h2><p class="lead">两条纸条的长度都以同一个 1 为标准。上面是总量，下面是每组的大小。</p></div></div>
+    <div class="lesson-grid">
+      <div class="visual">
+        <p class="visual-title">用相同长度的纸条来比较</p>
+        <p class="visual-sub">紫色边界隔出完整的一组；虚线边界表示最后不满一组。</p>
+        <div class="ruler-label"><span>0</span><span>1 个整体</span></div>
+        <div class="strip-wrap"><div class="strip-head"><span>要分的总量 <b id="dividend-label"></b></span><small>橙色</small></div><div class="strip" id="dividend-strip" role="img"><div class="strip-fill orange" id="dividend-fill"></div><div id="group-overlay"></div><div class="strip-ticks" id="dividend-ticks"></div></div></div>
+        <div class="strip-wrap"><div class="strip-head"><span>每组的大小 <b id="divisor-label"></b></span><small>蓝色</small></div><div class="strip" id="divisor-strip" role="img"><div class="strip-fill blue" id="divisor-fill"></div><div class="strip-ticks" id="divisor-ticks"></div></div></div>
+        <div class="division-caption" id="division-caption"></div>
+      </div>
+      <div class="controls">
+        <label for="divide-a">要分的总量</label><select id="divide-a"></select>
+        <label for="divide-b">每组的大小</label><select id="divide-b"></select>
+        <div class="equation" id="divide-equation" aria-live="polite"></div>
+        <p class="explain" id="divide-explain"></p>
+        <div class="tip"><strong>注意：</strong>除法求的是“有几组”。如果总量比每组还短，答案会小于 1，表示只够这一组的一部分。</div>
+      </div>
+    </div>
+    <div class="rule"><strong>从图形走到计算方法</strong><p id="divide-rule"></p></div>
+  </section>
+
+  <section class="card practice" id="practice" aria-labelledby="practice-title">
+    <div class="section-kicker">动手想一想</div><h2 id="practice-title">3 道随堂练习</h2><p class="lead">先想图形中“取一部分”或“能分几组”，再选答案。</p>
+    <div class="quiz-list">
+      <div class="quiz" data-answer="1/4"><strong>① 半张纸的<span class="fraction"><span>1</span><span>2</span></span>，是整张纸的多少？</strong><div class="quiz-options"><button type="button" data-choice="1/2">1/2</button><button type="button" data-choice="1/4">1/4</button><button type="button" data-choice="1">1</button></div><p class="feedback" aria-live="polite"></p></div>
+      <div class="quiz" data-answer="3"><strong>② <span class="fraction"><span>3</span><span>4</span></span> 里面有几个 <span class="fraction"><span>1</span><span>4</span></span>？</strong><div class="quiz-options"><button type="button" data-choice="1/3">1/3</button><button type="button" data-choice="3">3</button><button type="button" data-choice="4">4</button></div><p class="feedback" aria-live="polite"></p></div>
+      <div class="quiz" data-answer="3/2"><strong>③ <span class="fraction"><span>3</span><span>4</span></span> 里面有几个 <span class="fraction"><span>1</span><span>2</span></span>？</strong><div class="quiz-options"><button type="button" data-choice="1/2">1/2</button><button type="button" data-choice="3/2">1 又 1/2</button><button type="button" data-choice="2">2</button></div><p class="feedback" aria-live="polite"></p></div>
+    </div>
+  </section>
+  <p class="footer">小提示：先确定“1 个整体”是什么，再读懂每个分数，计算就有了意义。</p>
+</main>
+<script>
+  const fractions = [[1,2],[1,3],[2,3],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,6],[5,6],[1,8],[3,8],[5,8],[7,8]];
+  const $ = id => document.getElementById(id);
+  const gcd = (a,b) => b ? gcd(b,a%b) : a;
+  const fracText = ([a,b]) => `${a}/${b}`;
+  const fractionHTML = (a,b) => b === 1 ? String(a) : `<span class="fraction"><span>${a}</span><span>${b}</span></span>`;
+  function simplified(a,b){const g=gcd(a,b);return [a/g,b/g]}
+  function fillSelect(id, initial){const el=$(id);fractions.forEach(([a,b])=>{const option=document.createElement('option');option.value=`${a}/${b}`;option.textContent=`${a}/${b}`;el.appendChild(option)});el.value=initial}
+  function selected(id){return $(id).value.split('/').map(Number)}
+  ['multiply-a','multiply-b','divide-a','divide-b'].forEach((id,i)=>fillSelect(id,['2/3','3/4','3/4','1/8'][i]));
+  let stage=3;
+  function drawMultiply(){
+    const [a,b]=selected('multiply-a'),[c,d]=selected('multiply-b');
+    const grid=$('area-grid');grid.style.gridTemplateColumns=`repeat(${b},1fr)`;grid.style.gridTemplateRows=`repeat(${d},1fr)`;grid.replaceChildren();
+    for(let row=0;row<d;row++)for(let col=0;col<b;col++){
+      const cell=document.createElement('span');cell.className='area-cell';
+      const first=col<a,second=row<c;
+      if(stage===1){if(first)cell.classList.add('first')}
+      if(stage===2){if(second)cell.classList.add('second');else if(first)cell.classList.add('first')}
+      if(stage===3){if(first&&second)cell.classList.add('both');else if(first)cell.classList.add('first');else if(second)cell.classList.add('second')}
+      grid.appendChild(cell);
+    }
+    const total=b*d,overlap=a*c,[n,m]=simplified(overlap,total);
+    grid.setAttribute('aria-label',`整体被分成${total}格，先选${a}列，再选${c}行，重叠${overlap}格，占整体的${n}/${m}`);
+    $('multiply-visual-description').textContent=stage===1?`先把整体平均分成 ${b} 列，取 ${a} 列。`:stage===2?`再把整体平均分成 ${d} 行，取 ${c} 行；看看两种颜色在哪里相遇。`:`紫色重叠了 ${overlap} 格，整个图形共有 ${total} 格。`;
+    $('multiply-equation').innerHTML=`${fractionHTML(a,b)} × ${fractionHTML(c,d)} = ${fractionHTML(overlap,total)}${overlap===n&&total===m?'':` = ${fractionHTML(n,m)}`}`;
+    $('multiply-explain').innerHTML=`把整体分成 <b>${b} 列、${d} 行</b>，共有 <b>${total}</b> 个同样大小的小格。重叠的有 <b>${a} × ${c} = ${overlap}</b> 格，所以结果占整体的 <b>${fracText([overlap,total])}</b>${overlap===n&&total===m?'':`，约分后是 <b>${fracText([n,m])}</b>`}。`;
+  }
+  document.querySelectorAll('[data-stage]').forEach(button=>button.addEventListener('click',()=>{stage=Number(button.dataset.stage);document.querySelectorAll('[data-stage]').forEach(b=>b.classList.toggle('active',b===button));drawMultiply()}));
+  $('multiply-a').addEventListener('change',drawMultiply);$('multiply-b').addEventListener('change',drawMultiply);
+  function drawTicks(id,count){const el=$(id);el.replaceChildren();for(let i=0;i<count;i++)el.appendChild(document.createElement('span'))}
+  function drawDivide(){
+    const [a,b]=selected('divide-a'),[c,d]=selected('divide-b');
+    const amount=a/b,size=c/d,common=b*d/gcd(b,d),amountUnits=a*common/b,sizeUnits=c*common/d;
+    const [n,m]=simplified(a*d,b*c),wholeGroups=Math.floor(amountUnits/sizeUnits),remaining=amountUnits%sizeUnits;
+    $('dividend-label').textContent=fracText([a,b]);$('divisor-label').textContent=fracText([c,d]);
+    $('dividend-fill').style.width=`${amount*100}%`;$('divisor-fill').style.width=`${size*100}%`;
+    drawTicks('dividend-ticks',common);drawTicks('divisor-ticks',common);
+    const overlay=$('group-overlay');overlay.replaceChildren();
+    for(let i=0;i<wholeGroups;i++){const group=document.createElement('span');group.className='strip-group';group.style.left=`${i*size*100}%`;group.style.width=`${size*100}%`;overlay.appendChild(group)}
+    if(remaining){const part=document.createElement('span');part.className='strip-group partial';part.style.left=`${wholeGroups*size*100}%`;part.style.width=`${remaining/common*100}%`;overlay.appendChild(part)}
+    const partOfGroup=remaining?`${remaining}/${sizeUnits}`:'0';
+    $('dividend-strip').setAttribute('aria-label',`整个纸条长度为1，橙色总量为${a}/${b}，可分成${wholeGroups}个完整的${c}/${d}，剩余相当于一组的${partOfGroup}`);
+    $('divisor-strip').setAttribute('aria-label',`整个纸条长度为1，蓝色每组大小为${c}/${d}`);
+    $('division-caption').innerHTML=`把两条纸条都看成 <b>${common}</b> 个同样大的小格：总量有 <b>${amountUnits}</b> 格，每组有 <b>${sizeUnits}</b> 格。${remaining?`可以放下 <b>${wholeGroups}</b> 个完整组，余下的 <b>${remaining}</b> 格是一组的 <b>${fracText(simplified(remaining,sizeUnits))}</b>。`:`刚好分成 <b>${wholeGroups}</b> 组。`}`;
+    $('divide-equation').innerHTML=`${fractionHTML(a,b)} ÷ ${fractionHTML(c,d)} = ${fractionHTML(n,m)}`;
+    $('divide-explain').innerHTML=`用同样的小格来比较：<b>${amountUnits} 格 ÷ 每组 ${sizeUnits} 格</b>，得到 <b>${n===m?'1':fracText([n,m])}</b> 组。${n>m&&m!==1?`也就是 <b>${Math.floor(n/m)} 又 ${n%m}/${m}</b> 组。`:''}`;
+    $('divide-rule').innerHTML=`因为 ${fractionHTML(a,b)} = ${fractionHTML(amountUnits,common)}，${fractionHTML(c,d)} = ${fractionHTML(sizeUnits,common)}，两者都按同样的小格计数，所以只需比较 <b>${amountUnits} ÷ ${sizeUnits}</b>。写成算式就是 ${fractionHTML(a,b)} ÷ ${fractionHTML(c,d)} = ${fractionHTML(a,b)} × ${fractionHTML(d,c)} = ${fractionHTML(n,m)}。这就是“除以一个分数，等于乘这个分数的倒数”。`;
+  }
+  $('divide-a').addEventListener('change',drawDivide);$('divide-b').addEventListener('change',drawDivide);
+  document.querySelectorAll('.quiz').forEach(quiz=>quiz.querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{
+    const correct=button.dataset.choice===quiz.dataset.answer;
+    quiz.querySelectorAll('button').forEach(b=>b.classList.remove('correct','wrong'));
+    button.classList.add(correct?'correct':'wrong');
+    quiz.querySelector('.feedback').textContent=correct?'答对了！你把“整体”和“每组”看清楚了。':quiz.dataset.answer==='1/4'?'再想想：半张纸再取一半，是把整张纸平均分成 4 份后取 1 份。':quiz.dataset.answer==='3'?'试着把 3/4 画成三个 1/4。':'先取走一个 1/2，还剩 1/4；剩下的是半组，所以共有 1 又 1/2 组。';
+  })));
+  drawMultiply();drawDivide();
+</script>
+</body>
+</html>

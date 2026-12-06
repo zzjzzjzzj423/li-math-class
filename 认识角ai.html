@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f5ef">
+  <title>认识角｜李老师的数学课堂</title>
+  <style>
+    :root{--ink:#17324d;--muted:#617385;--blue:#2469ca;--blue-deep:#1354b7;--orange:#f29d38;--paper:#fffdf8;--bg:#f7f5ef;--line:#dfe7eb;--green:#267a62}
+    *{box-sizing:border-box}
+    html{-webkit-text-size-adjust:100%}
+    body{margin:0;overflow-x:clip;background:var(--bg);color:var(--ink);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;line-height:1.55}
+    button,input{font:inherit}
+    button{cursor:pointer}
+    .wrap{max-width:1180px;margin:auto;padding:28px 24px 64px}
+    .topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+    .brand{font-weight:900;letter-spacing:.08em;color:var(--blue-deep)}
+    .grade{font-size:13px;font-weight:800;color:#8a571d;background:#ffebc6;padding:6px 13px;border-radius:99px}
+    .hero{display:flex;justify-content:space-between;gap:24px;align-items:end;margin-bottom:26px}
+    h1{font-size:clamp(32px,4.5vw,54px);letter-spacing:-.04em;line-height:1.17;margin:0 0 12px}
+    .hero p{font-size:17px;color:var(--muted);margin:0;max-width:680px}
+    .hero-mark{flex:none;width:100px;height:100px;border-radius:28px;background:#e7f0ff;display:grid;place-items:center;transform:rotate(8deg)}
+    .hero-mark svg{width:76px}
+    .lesson{display:grid;grid-template-columns:minmax(0,1.63fr) minmax(290px,.9fr);gap:20px}
+    .card{background:var(--paper);border:1px solid #e7e9e5;border-radius:24px;box-shadow:0 10px 32px #18334b0c}
+    .diagram-card{padding:24px}
+    .section-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+    h2{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}
+    .section-head p,.subtle{color:var(--muted);margin:0;font-size:14px}
+    .live-pill{font-size:13px;font-weight:800;background:#e9f6ef;color:var(--green);border-radius:99px;padding:5px 10px;white-space:nowrap}
+    .diagram-frame{margin:22px 0 10px;background:linear-gradient(#fafeff,#f4f9fe);border:1px solid #dceaf3;border-radius:18px;overflow:hidden;position:relative}
+    #angleSvg{width:100%;height:auto;display:block;touch-action:none;user-select:none}
+    .diagram-caption{font-size:13px;color:var(--muted);text-align:center;margin:0 0 17px}
+    .readout{display:flex;align-items:center;justify-content:space-between;background:#edf4ff;padding:16px 20px;border-radius:16px;gap:12px}
+    .readout span{font-weight:800}
+    .readout strong{font-size:40px;line-height:1;color:var(--blue-deep);font-variant-numeric:tabular-nums}
+    .readout small{display:block;color:var(--muted);font-size:13px;font-weight:500;margin-top:5px}
+    .controls{padding:24px;display:flex;flex-direction:column;gap:21px}
+    .control-label{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:800;margin-bottom:9px}
+    .control-label output{color:var(--blue-deep);font-variant-numeric:tabular-nums}
+    input[type=range]{width:100%;height:32px;accent-color:var(--blue);cursor:pointer;touch-action:manipulation}
+    .ticks{display:flex;justify-content:space-between;color:#8a99a8;font-size:12px}
+    .preset-label{font-weight:800;font-size:15px;margin:0 0 11px}
+    .presets{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .preset{min-height:44px;padding:8px 4px;border:1px solid #d8e2e8;border-radius:10px;background:#fff;color:var(--ink);font-weight:800;transition:.15s}
+    .preset:hover,.preset:focus-visible{border-color:var(--blue);background:#eef5ff}
+    .preset[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
+    .insight{margin-top:auto;border-radius:16px;background:#fff2d9;padding:17px 18px;border-left:5px solid var(--orange)}
+    .insight strong{display:block;font-size:16px;margin-bottom:4px}
+    .insight p{margin:0;font-size:14px;color:#6e5029}
+    .below{display:grid;grid-template-columns:1.08fr .92fr;gap:20px;margin-top:20px}
+    .compare,.quiz{padding:24px}
+    .compare-intro{color:var(--muted);font-size:14px;margin:5px 0 16px}
+    .mini-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .mini{background:#f5f9fc;border:1px solid #e0eaf0;border-radius:16px;padding:12px;text-align:center}
+    .mini svg{width:100%;max-width:230px;height:auto;display:block;margin:auto}
+    .mini b{display:block;margin-top:3px;font-size:15px}
+    .compare-answer{display:flex;align-items:center;gap:9px;margin:17px 0 0;color:var(--green);font-weight:800}
+    .compare-answer .check{width:23px;height:23px;border-radius:50%;background:#d9f1e6;display:grid;place-items:center}
+    .quiz p{font-size:15px;margin:5px 0 16px;color:var(--muted)}
+    .quiz-options{display:grid;gap:9px}
+    .quiz-options button{min-height:48px;background:#fff;border:1px solid #dce5ea;border-radius:12px;padding:10px 14px;text-align:left;color:var(--ink);font-weight:700}
+    .quiz-options button:hover,.quiz-options button:focus-visible{border-color:var(--blue);background:#f0f6ff}
+    .quiz-options button.correct{border-color:#35a578;background:#e6f7ef;color:#146447}
+    .quiz-options button.incorrect{border-color:#eeaa93;background:#fff2ec;color:#9a4930}
+    #feedback{min-height:25px;margin:12px 0 0;font-size:14px;font-weight:700}
+    .footnote{margin-top:20px;text-align:center;color:#84919b;font-size:13px}
+    .drag-handle{cursor:grab;outline:none}
+    .drag-handle:active{cursor:grabbing}
+    .drag-handle:focus-visible{filter:drop-shadow(0 0 5px #2469ca)}
+    @media(max-width:850px){.lesson,.below{grid-template-columns:1fr}.controls{gap:18px}.hero-mark{display:none}}
+    @media(max-width:520px){.wrap{padding:18px 14px calc(40px + env(safe-area-inset-bottom))}.diagram-card,.controls,.compare,.quiz{padding:17px}.readout strong{font-size:32px}.mini-grid{gap:8px}.mini{padding:7px}.presets{grid-template-columns:1fr 1fr}.grade{font-size:12px}h1{font-size:30px}.hero p{font-size:16px}}
+    .classroom-bar{position:sticky;top:0;z-index:20;display:flex;justify-content:space-between;align-items:center;gap:8px 12px;padding:max(10px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left));background:rgba(247,245,239,.94);backdrop-filter:blur(10px);border-bottom:1px solid #e4e7e2}
+    .classroom-home{font-weight:900;color:#1354b7;text-decoration:none;letter-spacing:.02em;min-height:36px;display:inline-flex;align-items:center}
+    .classroom-links{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%}
+    .classroom-links a{flex:none;display:inline-flex;align-items:center;min-height:36px;text-decoration:none;color:#4d6274;font-size:13px;font-weight:800;padding:6px 11px;border-radius:999px}
+    .classroom-links a[aria-current=page]{background:#2469ca;color:#fff}
+    .classroom-links a:hover,.classroom-links a:focus-visible{background:#e7f0ff}
+    @media(max-width:640px){.classroom-bar{flex-direction:column;align-items:stretch}}
+  </style>
+</head>
+<body>
+  <nav class="classroom-bar" aria-label="课堂导航">
+    <a class="classroom-home" href="index.html">李老师的数学课堂</a>
+    <div class="classroom-links">
+      <a href="认识角ai.html" aria-current="page">认识角</a>
+      <a href="四年级数学_圆柱圆锥展开图.html">圆柱与圆锥</a>
+      <a href="小学数学_分数乘除法互动教程.html">分数乘除法</a>
+    </div>
+  </nav>
+  <main class="wrap">
+    <div class="topline"><div class="brand">数学 · 动手发现</div><div class="grade">四年级互动课堂</div></div>
+    <header class="hero">
+      <div><h1>角的大小，和边长有关吗？</h1><p>拖一拖量角器上的蓝色端点，拉一拉两条边。像小小数学家一样，用观察找到答案。</p></div>
+      <div class="hero-mark" aria-hidden="true"><svg viewBox="0 0 90 90"><path d="M13 72h64M13 72 57 24" stroke="#2469ca" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M43 72a30 30 0 0 0-9-21" stroke="#f29d38" stroke-width="5" fill="none"/><circle cx="13" cy="72" r="6" fill="#17324d"/></svg></div>
+    </header>
+
+    <div class="lesson">
+      <section class="card diagram-card" aria-labelledby="experiment-title">
+        <div class="section-head"><div><h2 id="experiment-title">① 在量角器上看角度</h2><p>拖动蓝色圆点，改变角张开的大小。</p></div><span class="live-pill">可以动手</span></div>
+        <div class="diagram-frame">
+          <svg id="angleSvg" viewBox="0 0 740 450" role="img" aria-labelledby="svgTitle svgDesc">
+            <title id="svgTitle">可以调节角度和两边长度的量角器</title>
+            <desc id="svgDesc">量角器中心是角的顶点。拖动蓝色圆点改变角度，用右侧滑块改变画出的边长。</desc>
+            <defs>
+              <pattern id="dots" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#dbe8ef"/></pattern>
+            </defs>
+            <rect x="0" y="0" width="740" height="450" fill="url(#dots)"/>
+            <g id="protractor"></g>
+            <path id="sector" fill="#f7c16c" opacity=".34"></path>
+            <path id="angleArc" fill="none" stroke="#e7952d" stroke-width="5" stroke-linecap="round"></path>
+            <line id="baseRay" x1="365" y1="339" x2="605" y2="339" stroke="#17324d" stroke-width="6" stroke-linecap="round"/>
+            <line id="movingRay" x1="365" y1="339" x2="490" y2="201" stroke="#2469ca" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="365" cy="339" r="9" fill="#17324d"/>
+            <text x="345" y="372" fill="#617385" font-size="16" font-weight="700">顶点</text>
+            <g id="dragHandle" class="drag-handle" role="slider" tabindex="0" aria-label="角度，使用左右方向键调整" aria-valuemin="10" aria-valuemax="170" aria-valuenow="50">
+              <circle r="36" fill="transparent"/>
+              <circle id="handleHalo" r="22" fill="#dbeaff" opacity=".9"/>
+              <circle r="14" fill="#2469ca" stroke="white" stroke-width="4"/>
+            </g>
+            <g id="angleLabel"><rect x="0" y="0" width="66" height="36" rx="12" fill="#fff" stroke="#dbe7ed"/><text id="angleLabelText" x="33" y="25" text-anchor="middle" fill="#1354b7" font-size="21" font-weight="900">50°</text></g>
+            <text x="550" y="367" fill="#17324d" font-size="15" font-weight="700">一条边</text>
+          </svg>
+        </div>
+        <p class="diagram-caption">小提示：量角器的中心要对准顶点，0° 刻度线要对准下面这条边。</p>
+        <div class="readout" aria-live="polite"><div><span>现在的角度</span><small id="angleType">这是一个锐角</small></div><strong id="angleValue">50°</strong></div>
+      </section>
+
+      <aside class="card controls" aria-label="角度和边长控制">
+        <div><h2>② 自己试一试</h2><p class="subtle">每次只改变一个地方，更容易发现规律。</p></div>
+        <div><label class="control-label" for="angleRange"><span>角张开的大小</span><output id="angleOutput" for="angleRange">50°</output></label><input id="angleRange" type="range" min="10" max="170" value="50"><div class="ticks"><span>10°</span><span>90°</span><span>170°</span></div></div>
+        <div><label class="control-label" for="movingLength"><span>蓝色边画出的长度</span><output id="movingOutput" for="movingLength">长</output></label><input id="movingLength" type="range" min="110" max="260" value="225"><div class="ticks"><span>短</span><span>长</span></div></div>
+        <div><label class="control-label" for="baseLength"><span>下面这条边画出的长度</span><output id="baseOutput" for="baseLength">长</output></label><input id="baseLength" type="range" min="110" max="285" value="250"><div class="ticks"><span>短</span><span>长</span></div></div>
+        <div><p class="preset-label">快速看看这些角</p><div class="presets"><button class="preset" type="button" data-angle="30">30°</button><button class="preset" type="button" data-angle="60">60°</button><button class="preset" type="button" data-angle="90">90°</button><button class="preset" type="button" data-angle="120">120°</button></div></div>
+        <div class="insight"><strong>💡 你发现了吗？</strong><p>只拉长或缩短画出的边，数字不会变。角的大小只看两边张开的大小。</p></div>
+      </aside>
+    </div>
+
+    <div class="below">
+      <section class="card compare" aria-labelledby="compare-title">
+        <h2 id="compare-title">③ 同样的角，不同的边长</h2>
+        <p class="compare-intro">下面两个角的边画得一长一短。猜猜它们的角度一样吗？</p>
+        <div class="mini-grid">
+          <div class="mini"><svg viewBox="0 0 230 135" role="img" aria-label="边较短的60度角"><path d="M37 106 L127 106 M37 106 L82 28" stroke="#2469ca" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M65 106 A28 28 0 0 0 51 82" stroke="#f29d38" stroke-width="4" fill="none"/><circle cx="37" cy="106" r="5" fill="#17324d"/></svg><b>边画得短 · 60°</b></div>
+          <div class="mini"><svg viewBox="0 0 230 135" role="img" aria-label="边较长的60度角"><path d="M27 115 L212 115 M27 115 L91 4" stroke="#2469ca" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M55 115 A28 28 0 0 0 41 91" stroke="#f29d38" stroke-width="4" fill="none"/><circle cx="27" cy="115" r="5" fill="#17324d"/></svg><b>边画得长 · 60°</b></div>
+        </div>
+        <p class="compare-answer"><span class="check">✓</span>两个角一样大，都是 60°。</p>
+      </section>
+      <section class="card quiz" aria-labelledby="quiz-title">
+        <h2 id="quiz-title">④ 小挑战</h2>
+        <p>把一个 60° 角的两条边都画得更长，角会怎样？</p>
+        <div class="quiz-options">
+          <button type="button" data-correct="false">A. 变大，超过 60°</button>
+          <button type="button" data-correct="false">B. 变小，不到 60°</button>
+          <button type="button" data-correct="true">C. 不变，还是 60°</button>
+        </div>
+        <p id="feedback" role="status" aria-live="polite"></p>
+      </section>
+    </div>
+    <p class="footnote">数学小知识：角的两条边是射线，可以一直延长；纸上画出的长短不决定角的大小。</p>
+  </main>
+  <script>
+    (() => {
+      const svg = document.getElementById('angleSvg');
+      const protractor = document.getElementById('protractor');
+      const angleRange = document.getElementById('angleRange');
+      const movingLength = document.getElementById('movingLength');
+      const baseLength = document.getElementById('baseLength');
+      const cx = 365, cy = 339;
+      const rad = d => d * Math.PI / 180;
+      const point = (degrees, radius) => ({x:cx + Math.cos(rad(degrees)) * radius, y:cy - Math.sin(rad(degrees)) * radius});
+      const svgEl = (tag, attrs, parent=protractor) => {
+        const el = document.createElementNS('http://www.w3.org/2000/svg',tag);
+        for(const [key,value] of Object.entries(attrs)) el.setAttribute(key,value);
+        parent.appendChild(el); return el;
+      };
+      // The baseline is at 0° on the right; degrees increase counterclockwise.
+      svgEl('path',{d:`M ${cx-205} ${cy} A 205 205 0 0 1 ${cx+205} ${cy}`,fill:'none',stroke:'#b7cddc','stroke-width':2});
+      svgEl('path',{d:`M ${cx-180} ${cy} A 180 180 0 0 1 ${cx+180} ${cy}`,fill:'none',stroke:'#d8e5ed','stroke-width':1.5});
+      for(let d=0;d<=180;d+=5){
+        const major = d%30===0, medium=d%10===0;
+        const p1=point(d,major?178:medium?187:193), p2=point(d,205);
+        svgEl('line',{x1:p1.x,y1:p1.y,x2:p2.x,y2:p2.y,stroke:major?'#5d778a':'#a2b8c5','stroke-width':major?2.5:1.3});
+        if(major){const p=point(d,158); const t=svgEl('text',{x:p.x,y:p.y+5,'text-anchor':'middle',fill:'#668094','font-size':14,'font-weight':700});t.textContent=d;}
+      }
+      const state = {angle:50, moving:225, base:250};
+      function render(){
+        const a=state.angle, end=point(a,state.moving), arcStart=point(0,48), arcEnd=point(a,48), sectorEnd=point(a,72);
+        document.getElementById('movingRay').setAttribute('x2',end.x);
+        document.getElementById('movingRay').setAttribute('y2',end.y);
+        document.getElementById('baseRay').setAttribute('x2',cx+state.base);
+        document.getElementById('dragHandle').setAttribute('transform',`translate(${end.x} ${end.y})`);
+        document.getElementById('dragHandle').setAttribute('aria-valuenow',a);
+        document.getElementById('dragHandle').setAttribute('aria-valuetext',`${a}度`);
+        document.getElementById('sector').setAttribute('d',`M ${cx} ${cy} L ${cx+72} ${cy} A 72 72 0 0 0 ${sectorEnd.x} ${sectorEnd.y} Z`);
+        document.getElementById('angleArc').setAttribute('d',`M ${arcStart.x} ${arcStart.y} A 48 48 0 0 0 ${arcEnd.x} ${arcEnd.y}`);
+        const labelPoint=point(a/2,105);
+        document.getElementById('angleLabel').setAttribute('transform',`translate(${labelPoint.x-33} ${labelPoint.y-18})`);
+        document.getElementById('angleLabelText').textContent=`${a}°`;
+        document.getElementById('angleValue').textContent=`${a}°`;
+        document.getElementById('angleOutput').textContent=`${a}°`;
+        document.getElementById('angleType').textContent=a<90?'这是一个锐角':a===90?'这是一个直角':'这是一个钝角';
+        document.getElementById('movingOutput').textContent=state.moving<175?'短':'长';
+        document.getElementById('baseOutput').textContent=state.base<195?'短':'长';
+        angleRange.value=a;
+        document.querySelectorAll('.preset').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.angle)===a));
+      }
+      angleRange.addEventListener('input',e=>{state.angle=Number(e.target.value);render()});
+      movingLength.addEventListener('input',e=>{state.moving=Number(e.target.value);render()});
+      baseLength.addEventListener('input',e=>{state.base=Number(e.target.value);render()});
+      document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{state.angle=Number(b.dataset.angle);render()}));
+      function angleFromPointer(e){
+        const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;
+        const local=p.matrixTransform(svg.getScreenCTM().inverse());
+        const degrees=Math.atan2(cy-local.y,local.x-cx)*180/Math.PI;
+        state.angle=Math.max(10,Math.min(170,Math.round(degrees)));
+        render();
+      }
+      const handle=document.getElementById('dragHandle');
+      let dragging=false;
+      handle.addEventListener('pointerdown',e=>{dragging=true;handle.setPointerCapture(e.pointerId);angleFromPointer(e)});
+      handle.addEventListener('pointermove',e=>{if(dragging) angleFromPointer(e)});
+      handle.addEventListener('pointerup',()=>{dragging=false});
+      handle.addEventListener('pointercancel',()=>{dragging=false});
+      handle.addEventListener('keydown',e=>{
+        if(['ArrowLeft','ArrowDown','ArrowRight','ArrowUp','Home','End'].includes(e.key)){
+          e.preventDefault();
+          state.angle=e.key==='Home'?10:e.key==='End'?170:Math.max(10,Math.min(170,state.angle+(e.key==='ArrowRight'||e.key==='ArrowUp'?1:-1)));
+          render();
+        }
+      });
+      document.querySelectorAll('.quiz-options button').forEach(button=>button.addEventListener('click',()=>{
+        const correct=button.dataset.correct==='true';
+        document.querySelectorAll('.quiz-options button').forEach(b=>b.classList.remove('correct','incorrect'));
+        button.classList.add(correct?'correct':'incorrect');
+        const feedback=document.getElementById('feedback');
+        feedback.textContent=correct?'答对了！边延长了，张开的大小没有变。':'再观察一下上面的量角器：只调节边长时，角度数字会变吗？';
+        feedback.style.color=correct?'#267a62':'#a2562e';
+      }));
+      render();
+    })();
+  </script>
+</body>
+</html>
